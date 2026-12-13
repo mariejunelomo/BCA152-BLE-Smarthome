@@ -383,3 +383,17 @@ Additional test records:
 
 - [Light Sensor Integration](docs/light-sensor-integration.md)
 - [BLE Mesh Persistence](docs/ble-mesh-persistence.md)
+
+## Engineering Decisions
+
+| Decision | Reason |
+|---|---|
+| ESP32-S3 migration | Adapt to available hardware |
+| ESP-IDF 5.3.1 | Resolve BLE Mesh compatibility issues |
+| LM393 LDR module | Substitute unavailable TSL2561 sensor |
+| GPIO8 and GPIO5 | Adapt pin assignments for ESP32-S3 |
+| External 5V relay supply | Ensure reliable relay operation |
+| Direct unicast addressing | Improve targeted BLE Mesh communication |
+| Acknowledged ON/OFF commands | Confirm Switch response |
+| NVS configuration storage | Retain provisioning after restart |
+| Environment variables | Keep Wi-Fi credentials out of source code |
