@@ -207,3 +207,25 @@ The active-low relay uses an external Arduino 5V supply connected to JD-VCC, wit
 The Gateway communicates through Wi-Fi and BLE Mesh without additional sensors.
 
 **Note:** The LM393 replaces the original TSL2561 sensor. Relay testing was performed without a mains load.
+
+## Software Requirements
+
+| Software | Configuration |
+|---|---|
+| Visual Studio Code | Development environment |
+| PlatformIO | Build and upload |
+| ESP-IDF | v5.3.1 |
+| Espressif32 Platform | v6.9.0 |
+| Board Profile | esp32-s3-devkitc-1 |
+| nRF Mesh | BLE Mesh provisioning |
+| Git and GitHub | Version control |
+
+## Node Design
+
+| Node | Responsibilities |
+|---|---|
+| Light Sensor | Digital light detection and BLE Mesh publication |
+| Switch | Message reception and active-low relay control |
+| Gateway | Wi-Fi, HTTP server, and acknowledged ON/OFF commands |
+
+Each node uses modular firmware for hardware control, BLE Mesh communication, and device initialization.
