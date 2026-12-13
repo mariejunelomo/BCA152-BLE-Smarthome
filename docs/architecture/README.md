@@ -29,3 +29,11 @@ The system uses three ESP32-S3 boards, an LM393 LDR module, an active-low relay,
 An external Arduino 5V supply powers the relay coil through JD-VCC. The jumper is removed, and the ESP32-S3 and Arduino share a common ground.
 
 Relay verification was performed without a mains load.
+
+## FreeRTOS Architecture Diagram
+
+![FreeRTOS Architecture](freertos-task-architecture.png)
+
+The Light Sensor uses a periodic FreeRTOS task for light detection. The shared BLE Mesh module creates a reboot task when required.
+
+The Switch and Gateway rely on ESP-IDF services and event-driven callbacks for BLE Mesh, Wi-Fi, HTTP, and relay control.

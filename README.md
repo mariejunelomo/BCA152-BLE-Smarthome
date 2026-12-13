@@ -171,6 +171,8 @@ The Gateway is required for web-based manual control but is not required for dir
 
 ## FreeRTOS Architecture
 
+![FreeRTOS Architecture](docs/architecture/freertos-task-architecture.png)
+
 The system uses the FreeRTOS kernel provided by ESP-IDF for task scheduling and concurrent operation.
 
 | Task | Stack Size | Priority | Purpose |
@@ -530,6 +532,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
