@@ -291,6 +291,8 @@ Each node contains its own source files, PlatformIO configuration, and ESP-IDF s
 
 ## Getting Started
 
+[Gateway Wi-Fi Configuration](docs/wifi-configuration.md)
+
 Clone the repository:
 
 ```bash
@@ -572,6 +574,7 @@ The system will be demonstrated live during the laboratory presentation.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 

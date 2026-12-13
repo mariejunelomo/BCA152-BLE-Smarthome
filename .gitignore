@@ -20,3 +20,6 @@ sdkconfig*.old
 
 # Local video demonstration
 evidence/video/
+
+# Local Wi-Fi credentials
+ch9/gateway/wifi-config.ps1
