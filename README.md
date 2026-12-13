@@ -415,3 +415,17 @@ Additional test records:
 - Improve BLE Mesh communication reliability.
 - Add web interface authentication and relay status feedback.
 - Utilize the full ESP32-S3 flash capacity.
+
+## References
+
+- [Internet of Things with ESP32 - Chapter 9](https://github.com/PacktPublishing/Internet-of-Things-with-ESP32)
+- [ESP-IDF Documentation](https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/)
+- [PlatformIO Documentation](https://docs.platformio.org/)
+- [ESP BLE Mesh Documentation](https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/api-reference/bluetooth/esp-ble-mesh.html)
+- [Nordic Semiconductor nRF Mesh](https://github.com/NordicSemiconductor/Android-nRF-Mesh-Library)
+
+## Acknowledgments
+
+This project was developed as part of the BCA152 laboratory activity, based on Chapter 9, Making Your Home Smart.
+
+The original implementation was adapted for ESP32-S3 hardware and the available electronic components.
