@@ -194,6 +194,8 @@ The Light Sensor uses a 3-second initial delay and a 1-second sampling interval.
 
 ## Pin Configuration
 
+![Hardware Wiring Diagram](docs/architecture/hardware-wiring-diagram.png)
+
 ### Light Sensor Node
 
 | Component | ESP32-S3 Pin |
@@ -528,5 +530,6 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 

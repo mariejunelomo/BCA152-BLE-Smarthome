@@ -19,3 +19,13 @@ The diagrams represent the actual ESP32-S3 implementation and physical hardware 
 ![System Block Diagram](system-block-diagram.png)
 
 The diagram illustrates automatic sensor-based control, manual web control, and BLE Mesh communication between the three ESP32-S3 nodes.
+
+## Hardware Wiring Diagram
+
+![Hardware Wiring Diagram](hardware-wiring-diagram.png)
+
+The system uses three ESP32-S3 boards, an LM393 LDR module, an active-low relay, and attention LEDs.
+
+An external Arduino 5V supply powers the relay coil through JD-VCC. The jumper is removed, and the ESP32-S3 and Arduino share a common ground.
+
+Relay verification was performed without a mains load.
