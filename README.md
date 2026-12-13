@@ -469,3 +469,17 @@ The Light Sensor uses a 3-second initial delay and a 1-second sampling interval.
 | reboot | Restart the device after BLE Mesh reset | Event-triggered, with 5-second delay |
 
 The Switch and Gateway use event-driven callbacks for relay control, BLE Mesh communication, Wi-Fi connectivity, and HTTP requests.
+
+## Inter-Task Communication
+
+The system uses callbacks and event-driven communication between application components.
+
+| Communication | Mechanism |
+|---|---|
+| Light Sensor to BLE Mesh | Sensor state callback |
+| BLE Mesh to Switch | Generic OnOff callback |
+| Web Interface to BLE Mesh | HTTP request callback |
+| Wi-Fi to Gateway | ESP-IDF event handler |
+| BLE Mesh reset to reboot | FreeRTOS task creation |
+
+No explicit application-level FreeRTOS queues, mutexes, or event groups were identified. Communication between physical nodes uses BLE Mesh messages.
