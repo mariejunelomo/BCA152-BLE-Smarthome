@@ -313,3 +313,32 @@ pio run -d ch9/gateway
 ```
 
 Wi-Fi credentials are supplied through environment variables and must not be committed to GitHub.
+
+## Firmware Upload
+
+Identify the available USB ports:
+
+```powershell
+pio device list
+```
+
+Upload each node:
+
+```powershell
+pio run -d ch9/light_sensor -t upload --upload-port COM5
+pio run -d ch9/switch -t upload --upload-port COM7
+pio run -d ch9/gateway -t upload --upload-port COM4
+```
+
+Set the Gateway Wi-Fi environment variables before uploading.
+
+## Serial Monitoring
+
+```powershell
+pio device monitor --port COM5 --baud 115200
+pio device monitor --port COM4 --baud 115200
+```
+
+The Light Sensor and Gateway provide diagnostic logs for BLE Mesh communication and relay control.
+
+COM port assignments may vary between computers. Switch serial output remained unresolved, but physical relay operation was verified.
