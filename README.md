@@ -483,3 +483,20 @@ The system uses callbacks and event-driven communication between application com
 | BLE Mesh reset to reboot | FreeRTOS task creation |
 
 No explicit application-level FreeRTOS queues, mutexes, or event groups were identified. Communication between physical nodes uses BLE Mesh messages.
+
+## State Machine
+
+The system uses event-driven state transitions for automatic and manual relay control.
+
+| Event | Resulting State |
+|---|---|
+| Light Sensor detects darkness | Relay ON |
+| Light Sensor detects brightness | Relay OFF |
+| Gateway receives ON command | Relay ON |
+| Gateway receives OFF command | Relay OFF |
+
+The relay starts in the OFF state. Subsequent sensor changes or manual commands update its state.
+
+BLE Mesh provisioning and configuration are retained through NVS after restarting.
+
+State transitions are implemented through callbacks and Boolean states rather than a dedicated state machine module.
