@@ -37,3 +37,11 @@ Relay verification was performed without a mains load.
 The Light Sensor uses a periodic FreeRTOS task for light detection. The shared BLE Mesh module creates a reboot task when required.
 
 The Switch and Gateway rely on ESP-IDF services and event-driven callbacks for BLE Mesh, Wi-Fi, HTTP, and relay control.
+
+## Data Flow Diagram
+
+![Data Flow Diagram](data-flow-diagram.png)
+
+The Light Sensor publishes status messages when light conditions change. The Gateway sends acknowledged ON/OFF commands through BLE Mesh.
+
+The Switch processes both communication paths and updates the active-low relay through GPIO4.

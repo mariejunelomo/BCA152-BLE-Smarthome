@@ -239,6 +239,8 @@ The Switch and Gateway use event-driven callbacks for relay control, BLE Mesh co
 
 ## Inter-Task Communication
 
+![Data Flow Diagram](docs/architecture/data-flow-diagram.png)
+
 The system uses callbacks and event-driven communication between application components.
 
 | Communication | Mechanism |
@@ -532,6 +534,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
