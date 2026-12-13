@@ -516,3 +516,11 @@ Automated unit tests were not implemented for this project.
 System behavior was evaluated through physical functional testing, including light detection, relay state transitions, BLE Mesh communication, manual web control, and configuration persistence.
 
 Automated unit testing is recommended for future development.
+
+## Static Code Analysis
+
+Source code was reviewed for GPIO configuration, FreeRTOS task usage, BLE Mesh callbacks, and ESP-IDF compatibility.
+
+All three node firmware projects were successfully compiled using PlatformIO and ESP-IDF 5.3.1.
+
+Dedicated static analysis tools were not executed. Compiler diagnostics and source code inspection were used to identify implementation issues.
