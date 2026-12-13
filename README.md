@@ -261,3 +261,20 @@ The Light Sensor publishes status messages, while the Gateway sends acknowledged
 The Light Sensor publishes messages when the light condition changes. The Gateway provides manual control and receives Switch acknowledgments.
 
 BLE Mesh configuration is retained after device restarts through NVS.
+
+## Repository Structure
+
+```text
+BCA152-BLE-Smarthome/
+├── ch9/
+│   ├── light_sensor/    # Light Sensor firmware
+│   ├── switch/          # Relay Switch firmware
+│   ├── gateway/         # Wi-Fi Gateway firmware
+│   └── common/          # Shared BLE Mesh and LED modules
+├── common/              # Shared libraries
+├── docs/                # Technical documentation
+├── .gitignore
+└── README.md
+```
+
+Each node contains its own source files, PlatformIO configuration, and ESP-IDF settings.
