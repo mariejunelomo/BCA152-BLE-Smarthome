@@ -90,6 +90,8 @@ Each node performs a dedicated function. The Light Sensor provides environmental
 
 ### Architecture Diagram
 
+![System Block Diagram](docs/architecture/system-block-diagram.png)
+
 ```mermaid
 flowchart TD
     U[User / Web Browser]
@@ -526,4 +528,5 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 

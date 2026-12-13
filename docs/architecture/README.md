@@ -13,3 +13,9 @@ This directory contains architecture diagrams for the BCA152 BLE Mesh Smart Home
 | State Machine Diagram | Relay ON and OFF state transitions |
 
 The diagrams represent the actual ESP32-S3 implementation and physical hardware configuration.
+
+## System Block Diagram
+
+![System Block Diagram](system-block-diagram.png)
+
+The diagram illustrates automatic sensor-based control, manual web control, and BLE Mesh communication between the three ESP32-S3 nodes.
