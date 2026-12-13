@@ -255,6 +255,8 @@ No explicit application-level FreeRTOS queues, mutexes, or event groups were ide
 
 ## State Machine
 
+![State Machine Diagram](docs/architecture/state-machine-diagram.png)
+
 The system uses event-driven state transitions for automatic and manual relay control.
 
 | Event | Resulting State |
@@ -534,6 +536,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 

@@ -45,3 +45,11 @@ The Switch and Gateway rely on ESP-IDF services and event-driven callbacks for B
 The Light Sensor publishes status messages when light conditions change. The Gateway sends acknowledged ON/OFF commands through BLE Mesh.
 
 The Switch processes both communication paths and updates the active-low relay through GPIO4.
+
+## State Machine Diagram
+
+![State Machine Diagram](state-machine-diagram.png)
+
+The relay initializes in the OFF state. Light condition changes and manual BLE Mesh commands trigger transitions between ON and OFF.
+
+The active-low relay uses GPIO4 LOW for ON and GPIO4 HIGH for OFF. State transitions are handled through callbacks and Boolean states.
