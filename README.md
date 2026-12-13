@@ -397,3 +397,21 @@ Additional test records:
 | Acknowledged ON/OFF commands | Confirm Switch response |
 | NVS configuration storage | Retain provisioning after restart |
 | Environment variables | Keep Wi-Fi credentials out of source code |
+
+## Limitations
+
+- LM393 provides digital light detection instead of calibrated lux measurements.
+- Switch Serial Monitor output remains unresolved.
+- Relay operation was tested without a mains load.
+- Flash configuration uses 8MB of the available 16MB.
+- Occasional BLE Mesh acknowledgment timeouts may occur.
+- Gateway control requires a local Wi-Fi connection.
+
+## Future Improvements
+
+- Integrate the original TSL2561 light sensor.
+- Resolve Switch serial diagnostics.
+- Add configurable light thresholds and periodic status updates.
+- Improve BLE Mesh communication reliability.
+- Add web interface authentication and relay status feedback.
+- Utilize the full ESP32-S3 flash capacity.
