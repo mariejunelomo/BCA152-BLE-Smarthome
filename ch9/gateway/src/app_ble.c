@@ -1,7 +1,7 @@
-
 #include "app_ble.h"
 
 #include "esp_log.h"
+#include "esp_err.h"
 #include "nvs_flash.h"
 
 #include "esp_gap_ble_api.h"
@@ -35,7 +35,9 @@ static esp_ble_mesh_cfg_srv_t config_server = {
 ESP_BLE_MESH_MODEL_PUB_DEFINE(onoff_cli_pub, 2 + 1, ROLE_NODE);
 
 static uint8_t test_ids[] = {0, 1, 2};
+
 ESP_BLE_MESH_MODEL_PUB_DEFINE(health_pub_0, 10, ROLE_NODE);
+
 static esp_ble_mesh_health_srv_t health_server = {
     .health_test = {
         .id_count = ARRAY_SIZE(test_ids),
@@ -71,35 +73,62 @@ void appble_set_switch(bool onoff)
     esp_ble_mesh_generic_client_set_state_t set = {0};
     esp_ble_mesh_client_common_param_t common = {0};
 
-    common.opcode = ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET_UNACK;
+    common.opcode = ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET;
     common.model = onoff_client.model;
     common.ctx.net_idx = ESP_BLE_MESH_KEY_PRIMARY;
     common.ctx.app_idx = 0;
-    common.ctx.addr = 0xFFFF;
+    common.ctx.addr = 0x0008;
     common.ctx.send_ttl = 3;
     common.ctx.send_rel = false;
-    common.msg_timeout = 0;
+    common.msg_timeout = 5000;
     common.msg_role = ROLE_NODE;
 
     set.onoff_set.op_en = false;
     set.onoff_set.onoff = onoff;
     set.onoff_set.tid = transaction_id++;
 
-    if (esp_ble_mesh_generic_client_set_state(&common, &set) != ESP_OK)
+    ESP_LOGI(TAG, "Sending %s to Switch 0x0008",
+             onoff ? "ON" : "OFF");
+
+    esp_err_t err =
+        esp_ble_mesh_generic_client_set_state(&common, &set);
+
+    if (err != ESP_OK)
     {
-        ESP_LOGE(TAG, "appble_set_switch failed");
+        ESP_LOGE(TAG, "Send failed: %s", esp_err_to_name(err));
         return;
     }
+
+    ESP_LOGI(TAG, "Command submitted to BLE Mesh stack");
 }
 
-static void generic_client_cb(esp_ble_mesh_generic_client_cb_event_t event,
-                              esp_ble_mesh_generic_client_cb_param_t *param)
+static void generic_client_cb(
+    esp_ble_mesh_generic_client_cb_event_t event,
+    esp_ble_mesh_generic_client_cb_param_t *param)
 {
+    if (event == ESP_BLE_MESH_GENERIC_CLIENT_TIMEOUT_EVT)
+    {
+        ESP_LOGW(TAG, "Switch response timeout");
+        return;
+    }
+
+    if (param->error_code != 0)
+    {
+        ESP_LOGE(TAG, "Mesh client error: %d",
+                 param->error_code);
+        return;
+    }
+
     switch (event)
     {
-    case ESP_BLE_MESH_GENERIC_CLIENT_TIMEOUT_EVT:
-        ESP_LOGI(TAG, "ESP_BLE_MESH_GENERIC_CLIENT_TIMEOUT_EVT");
+    case ESP_BLE_MESH_GENERIC_CLIENT_SET_STATE_EVT:
+
+        ESP_LOGI(TAG, "Switch acknowledged. State: %s",
+                 param->status_cb.onoff_status.present_onoff
+                 ? "ON" : "OFF");
+
         break;
+
     default:
         break;
     }
@@ -117,20 +146,38 @@ void init_ble(appble_attn_cbs_t cbs)
 
     appble_get_dev_uuid(dev_uuid);
 
-    esp_ble_mesh_register_prov_callback(appble_provisioning_handler);
-    esp_ble_mesh_register_config_server_callback(appble_config_handler);
-    esp_ble_mesh_register_health_server_callback(appble_health_evt_handler);
+    esp_ble_mesh_register_prov_callback(
+        appble_provisioning_handler);
 
-    esp_ble_mesh_register_generic_client_callback(generic_client_cb);
+    esp_ble_mesh_register_config_server_callback(
+        appble_config_handler);
+
+    esp_ble_mesh_register_health_server_callback(
+        appble_health_evt_handler);
+
+    esp_ble_mesh_register_generic_client_callback(
+        generic_client_cb);
 
     if (esp_ble_mesh_init(&provision, &composition) != ESP_OK)
     {
         ESP_LOGE(TAG, "Failed to initialize mesh stack");
         return;
     }
-    if (esp_ble_mesh_node_prov_enable(ESP_BLE_MESH_PROV_ADV | ESP_BLE_MESH_PROV_GATT) != ESP_OK)
+
+    if (!esp_ble_mesh_node_is_provisioned())
     {
-        ESP_LOGE(TAG, "Failed to enable mesh node");
-        return;
+        if (esp_ble_mesh_node_prov_enable(
+                ESP_BLE_MESH_PROV_ADV |
+                ESP_BLE_MESH_PROV_GATT) != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Failed to enable mesh node");
+            return;
+        }
+
+        ESP_LOGI(TAG, "Gateway ready for provisioning");
+    }
+    else
+    {
+        ESP_LOGI(TAG, "Gateway already provisioned");
     }
 }
