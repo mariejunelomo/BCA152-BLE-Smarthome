@@ -508,3 +508,11 @@ Wokwi simulation was not implemented for this project.
 Functional verification was performed using three physical ESP32-S3 boards, an LM393 LDR module, a relay module, and the nRF Mesh mobile application.
 
 Physical testing was used to verify BLE Mesh communication, Wi-Fi connectivity, and automatic and manual relay control.
+
+## Unit Testing
+
+Automated unit tests were not implemented for this project.
+
+System behavior was evaluated through physical functional testing, including light detection, relay state transitions, BLE Mesh communication, manual web control, and configuration persistence.
+
+Automated unit testing is recommended for future development.
