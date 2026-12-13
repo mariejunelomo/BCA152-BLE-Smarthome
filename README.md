@@ -248,3 +248,16 @@ Each node uses modular firmware for hardware control, BLE Mesh communication, an
 - Configuration storage: NVS
 
 The Light Sensor publishes status messages, while the Gateway sends acknowledged ON/OFF commands to the Switch.
+
+## System Operation
+
+| Condition or Command | Relay State |
+|---|---|
+| Dark condition detected | ON |
+| Bright condition detected | OFF |
+| Web interface ON command | ON |
+| Web interface OFF command | OFF |
+
+The Light Sensor publishes messages when the light condition changes. The Gateway provides manual control and receives Switch acknowledgments.
+
+BLE Mesh configuration is retained after device restarts through NVS.
