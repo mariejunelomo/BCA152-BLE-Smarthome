@@ -9,6 +9,6 @@ typedef struct {
     on_failed_f on_failed;
 } connect_wifi_params_t;
 
-void appip_connect_wifi(connect_wifi_params_t);
+void appip_connect_wifi(connect_wifi_params_t p);
 
 #endif

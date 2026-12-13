@@ -7,6 +7,6 @@
 #define ATTN_LED_PIN 5
 
 void appled_init(void);
-void appled_set(bool);
+void appled_set(bool state);
 
 #endif

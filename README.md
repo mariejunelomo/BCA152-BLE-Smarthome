@@ -358,11 +358,21 @@ These tests verify shared program logic without requiring physical hardware.
 
 ## Static Code Analysis
 
-Source code was reviewed for GPIO configuration, FreeRTOS task usage, BLE Mesh callbacks, and ESP-IDF compatibility.
+Application source code was analyzed using Cppcheck 2.22.0.
 
-All three node firmware projects were successfully compiled using PlatformIO and ESP-IDF 5.3.1.
+| Metric | Initial | Updated |
+|---|---:|---:|
+| Files analyzed | 13 | 13 |
+| Errors | 0 | 0 |
+| Warnings | 12 | 2 |
 
-Dedicated static analysis tools were not executed. Compiler diagnostics and source code inspection were used to identify implementation issues.
+Ten application warnings were resolved, resulting in an 83.3% warning reduction.
+
+The remaining warnings relate to intentional unit test assertions.
+
+- [Analysis Findings](docs/static-analysis.md)
+- [Initial Results](docs/results/static-analysis-results.txt)
+- [Updated Results](docs/results/static-analysis-updated.txt)
 
 ## Functional Verification
 
@@ -554,6 +564,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 

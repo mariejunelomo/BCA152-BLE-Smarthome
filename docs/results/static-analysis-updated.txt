@@ -1,0 +1,18 @@
+test\test_smarthome_logic\test_main.c:62:51: warning: Condition 'relay_output_level(light_is_dark(0,0))==0' is always true [knownConditionTrueFalse]
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                                                  ^
+test\test_smarthome_logic\test_main.c:62:29: note: Calling function 'relay_output_level' returns 0
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                            ^
+test\test_smarthome_logic\test_main.c:62:51: note: Condition 'relay_output_level(light_is_dark(0,0))==0' is always true
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                                                  ^
+test\test_smarthome_logic\test_main.c:65:51: warning: Condition 'relay_output_level(light_is_dark(1,0))==1' is always true [knownConditionTrueFalse]
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                                                  ^
+test\test_smarthome_logic\test_main.c:65:29: note: Calling function 'relay_output_level' returns 1
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                            ^
+test\test_smarthome_logic\test_main.c:65:51: note: Condition 'relay_output_level(light_is_dark(1,0))==1' is always true
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                                                  ^

@@ -36,7 +36,7 @@ static esp_err_t handle_http_post(httpd_req_t *req)
     }
     ESP_LOGI(TAG, "%.*s", req->content_len, content);
     content[req->content_len] = 0;
-    char *val = strchr(content, '=');
+    const char *val = strchr(content, '=');
     if (set_sw)
     {
         set_sw(!strcmp(val + 1, "ON"));

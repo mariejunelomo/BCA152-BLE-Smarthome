@@ -37,6 +37,6 @@ typedef struct
    appble_attn_off_f attn_off;
 } appble_attn_cbs_t;
 
-void appble_set_attn_cbs(appble_attn_cbs_t);
+void appble_set_attn_cbs(appble_attn_cbs_t cbs);
 
 #endif

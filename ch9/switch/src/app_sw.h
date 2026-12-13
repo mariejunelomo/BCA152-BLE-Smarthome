@@ -7,7 +7,7 @@
 #define RELAY_PIN 4
 
 void init_hw(void);
-void switch_set(bool);
+void switch_set(bool status);
 bool switch_get(void);
 
 #endif

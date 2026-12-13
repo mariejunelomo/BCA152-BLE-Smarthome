@@ -12,7 +12,7 @@
 #define LIGHT_DARK_LEVEL 1
 
 typedef void (*light_changed_f)(bool);
-void init_hw(light_changed_f);
+void init_hw(light_changed_f cb);
 bool is_light_low(void);
 
 #endif
