@@ -1,4 +1,16 @@
-﻿# BCA152 - BLE Mesh Smart Home System
+# BCA152 - BLE Mesh Smart Home System
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ESP32--S3-dual%20core-red">
+  <img src="https://img.shields.io/badge/ESP--IDF-5.3.1-red">
+  <img src="https://img.shields.io/badge/FreeRTOS-native%20APIs-brightgreen">
+  <img src="https://img.shields.io/badge/PlatformIO-project-orange">
+  <img src="https://img.shields.io/badge/BLE%20Mesh-3%20nodes-blue">
+  <img src="https://img.shields.io/badge/unit%20tests-12%20passing-brightgreen">
+  <img src="https://img.shields.io/badge/cppcheck-0%20errors%20%7C%202%20warnings-yellow">
+  <img src="https://img.shields.io/badge/builds-3%2F3%20passing-brightgreen">
+  <img src="https://img.shields.io/badge/hardware-verified-brightgreen">
+</p>
 
 [Overview](#project-overview) · [Architecture](#system-architecture) · [Tasks](#task-design) · [Communication](#inter-task-communication) · [State Machine](#state-machine) · [Build](#building-the-project) · [Tests](#unit-testing) · [Verification](#functional-verification) · [Decisions](#engineering-decisions) · [Limits](#limitations)
 
