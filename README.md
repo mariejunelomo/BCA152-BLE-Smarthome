@@ -78,3 +78,88 @@ Upon completing this laboratory activity, the following learning objectives were
 10. Perform functional testing, hardware verification, and restart testing.
 11. Resolve hardware compatibility and firmware configuration issues.
 12. Apply incremental development, technical documentation, and Git version control.
+
+## System Architecture
+
+The system follows a distributed IoT architecture consisting of three independent ESP32-S3 nodes communicating through Bluetooth Low Energy Mesh.
+
+Each node performs a dedicated function. The Light Sensor provides environmental input, the Switch controls the physical actuator, and the Gateway provides a Wi-Fi-based user interface.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    U[User / Web Browser]
+    G[Gateway Node - ESP32-S3]
+    L[Light Sensor Node - ESP32-S3]
+    S[Switch Node - ESP32-S3]
+    D[LM393 LDR Module]
+    R[Active-Low Relay Module]
+    N[nRF Mesh Mobile Application]
+
+    U -->|Wi-Fi / HTTP| G
+    G -->|BLE Mesh Generic OnOff Set| S
+    S -->|Generic OnOff Status Acknowledgment| G
+    D -->|Digital Input GPIO8| L
+    L -->|BLE Mesh Generic OnOff Status| S
+    S -->|GPIO4| R
+
+    N -.->|Provisioning and Configuration| G
+    N -.->|Provisioning and Configuration| L
+    N -.->|Provisioning and Configuration| S
+```
+
+### Node Architecture
+
+| Node | Unicast Address | Function |
+|---|---|---|
+| Gateway | 0x0007 | Provides Wi-Fi connectivity and manual relay control |
+| Switch | 0x0008 | Receives BLE Mesh messages and controls the relay |
+| Light Sensor | 0x0009 | Detects ambient light and publishes ON/OFF status |
+
+### Automatic Control Flow
+
+1. The LM393 LDR module detects the ambient light condition.
+2. The Light Sensor reads the digital output through GPIO8.
+3. The firmware detects a change between dark and bright conditions.
+4. The Light Sensor publishes a Generic OnOff Status message.
+5. The message is directed to the Switch node at address 0x0008.
+6. The Switch receives the message and updates the relay output.
+7. Darkness activates the relay, while brightness deactivates it.
+
+### Manual Control Flow
+
+1. The user connects to the Gateway through a web browser.
+2. The user selects ON or OFF and submits the command.
+3. The Gateway HTTP server processes the request.
+4. The Gateway sends an acknowledged Generic OnOff Set message.
+5. The Switch receives the command and updates the relay.
+6. The Switch returns a Generic OnOff Status response.
+7. The Gateway records the acknowledged state in its Serial Monitor.
+
+### Network Configuration
+
+The nRF Mesh mobile application is used to provision and configure the three ESP32-S3 nodes.
+
+All nodes operate within the same BLE Mesh network and use a shared Application Key for the relevant Generic OnOff models.
+
+The Light Sensor publishes directly to the Switch unicast address. The Gateway also uses direct unicast addressing for acknowledged manual control commands.
+
+### Configuration Persistence
+
+Non-Volatile Storage (NVS) retains BLE Mesh provisioning information and model configuration.
+
+Individual node restart tests verified that the devices could resume operation without requiring repeated provisioning.
+
+### Communication Interfaces
+
+| Interface | Purpose |
+|---|---|
+| BLE Mesh | Wireless communication between ESP32-S3 nodes |
+| Wi-Fi | Gateway connection to the local wireless network |
+| HTTP | Web-based manual relay control |
+| GPIO | Light Sensor input, relay output, and attention LEDs |
+| USB Serial | Firmware diagnostics and functional verification |
+| NVS | Persistent BLE Mesh network configuration |
+
+The Gateway is required for web-based manual control but is not required for direct Light Sensor-to-Switch communication.
