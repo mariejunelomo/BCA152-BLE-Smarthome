@@ -460,3 +460,12 @@ The system uses the FreeRTOS kernel provided by ESP-IDF for task scheduling and 
 
 The Light Sensor uses a 3-second initial delay and a 1-second sampling interval. BLE Mesh, Wi-Fi, and HTTP operations are handled through ESP-IDF services and callbacks.
 
+
+## Task Design
+
+| Task | Function | Execution |
+|---|---|---|
+| sensor_task | Detect light changes and trigger BLE Mesh publication | Every 1 second |
+| reboot | Restart the device after BLE Mesh reset | Event-triggered, with 5-second delay |
+
+The Switch and Gateway use event-driven callbacks for relay control, BLE Mesh communication, Wi-Fi connectivity, and HTTP requests.
