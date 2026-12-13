@@ -13,3 +13,7 @@
 # Windows
 Thumbs.db
 desktop.ini
+
+# Temporary migration and configuration backups
+*.backup
+sdkconfig*.old
