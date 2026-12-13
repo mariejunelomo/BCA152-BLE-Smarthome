@@ -278,3 +278,38 @@ BCA152-BLE-Smarthome/
 ```
 
 Each node contains its own source files, PlatformIO configuration, and ESP-IDF settings.
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone --recursive https://github.com/mariejunelomo/BCA152-BLE-Smarthome.git
+cd BCA152-BLE-Smarthome
+```
+
+Install Visual Studio Code and PlatformIO.
+
+## Building the Project
+
+Build the Light Sensor:
+
+```powershell
+pio run -d ch9/light_sensor
+```
+
+Build the Switch:
+
+```powershell
+pio run -d ch9/switch
+```
+
+Configure Wi-Fi credentials and build the Gateway:
+
+```powershell
+$env:WIFI_SSID = "YOUR_WIFI_NAME"
+$env:WIFI_PASS = "YOUR_WIFI_PASSWORD"
+pio run -d ch9/gateway
+```
+
+Wi-Fi credentials are supplied through environment variables and must not be committed to GitHub.
