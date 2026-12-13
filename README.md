@@ -342,3 +342,21 @@ pio device monitor --port COM4 --baud 115200
 The Light Sensor and Gateway provide diagnostic logs for BLE Mesh communication and relay control.
 
 COM port assignments may vary between computers. Switch serial output remained unresolved, but physical relay operation was verified.
+
+## BLE Mesh Provisioning
+
+1. Open the nRF Mesh mobile application.
+2. Provision the Gateway, Switch, and Light Sensor nodes.
+3. Add and bind the Application Key to their Generic OnOff models.
+4. Set the Light Sensor publication address to 0x0008 with TTL 3.
+5. Verify each node using the attention LED identification feature.
+
+## Web Interface
+
+Connect to the same Wi-Fi network as the Gateway and open its assigned IP address in a web browser.
+
+During testing, the Gateway used http://172.20.10.3/.
+
+Select ON or OFF and press Submit to control the relay. Successful acknowledgments are displayed in the Gateway Serial Monitor.
+
+The Gateway IP address may change depending on the network.
