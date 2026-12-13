@@ -164,7 +164,18 @@ Individual node restart tests verified that the devices could resume operation w
 
 The Gateway is required for web-based manual control but is not required for direct Light Sensor-to-Switch communication.
 
-## Hardware Requirements
+## FreeRTOS Architecture
+
+The system uses the FreeRTOS kernel provided by ESP-IDF for task scheduling and concurrent operation.
+
+| Task | Stack Size | Priority | Purpose |
+|---|---|---|---|
+| sensor_task | 4096 bytes | 5 | Monitor light conditions |
+| reboot | configMINIMAL_STACK_SIZE | 1 | Restart after BLE Mesh reset |
+
+The Light Sensor uses a 3-second initial delay and a 1-second sampling interval. BLE Mesh, Wi-Fi, and HTTP operations are handled through ESP-IDF services and callbacks.
+
+## Hardware / Simulated Components
 
 | Component | Quantity |
 |---|---:|
@@ -208,59 +219,45 @@ The Gateway communicates through Wi-Fi and BLE Mesh without additional sensors.
 
 **Note:** The LM393 replaces the original TSL2561 sensor. Relay testing was performed without a mains load.
 
-## Software Requirements
+## Task Design
 
-| Software | Configuration |
-|---|---|
-| Visual Studio Code | Development environment |
-| PlatformIO | Build and upload |
-| ESP-IDF | v5.3.1 |
-| Espressif32 Platform | v6.9.0 |
-| Board Profile | esp32-s3-devkitc-1 |
-| nRF Mesh | BLE Mesh provisioning |
-| Git and GitHub | Version control |
-
-## Node Design
-
-| Node | Responsibilities |
-|---|---|
-| Light Sensor | Digital light detection and BLE Mesh publication |
-| Switch | Message reception and active-low relay control |
-| Gateway | Wi-Fi, HTTP server, and acknowledged ON/OFF commands |
-
-Each node uses modular firmware for hardware control, BLE Mesh communication, and device initialization.
-
-## BLE Mesh Models and Communication
-
-| Node | BLE Mesh Model | Address |
+| Task | Function | Execution |
 |---|---|---|
-| Light Sensor | Generic OnOff Server | 0x0009 |
-| Switch | Generic OnOff Server and Client | 0x0008 |
-| Gateway | Generic OnOff Client | 0x0007 |
+| sensor_task | Detect light changes and trigger BLE Mesh publication | Every 1 second |
+| reboot | Restart the device after BLE Mesh reset | Event-triggered, with 5-second delay |
 
-### Communication Configuration
+The Switch and Gateway use event-driven callbacks for relay control, BLE Mesh communication, Wi-Fi connectivity, and HTTP requests.
 
-- Network: Primary Network Key
-- Application Key: App Key 1 (index 0)
-- Publication destination: Switch (0x0008)
-- Message TTL: 3
-- Addressing: Direct unicast
-- Configuration storage: NVS
+## Inter-Task Communication
 
-The Light Sensor publishes status messages, while the Gateway sends acknowledged ON/OFF commands to the Switch.
+The system uses callbacks and event-driven communication between application components.
 
-## System Operation
-
-| Condition or Command | Relay State |
+| Communication | Mechanism |
 |---|---|
-| Dark condition detected | ON |
-| Bright condition detected | OFF |
-| Web interface ON command | ON |
-| Web interface OFF command | OFF |
+| Light Sensor to BLE Mesh | Sensor state callback |
+| BLE Mesh to Switch | Generic OnOff callback |
+| Web Interface to BLE Mesh | HTTP request callback |
+| Wi-Fi to Gateway | ESP-IDF event handler |
+| BLE Mesh reset to reboot | FreeRTOS task creation |
 
-The Light Sensor publishes messages when the light condition changes. The Gateway provides manual control and receives Switch acknowledgments.
+No explicit application-level FreeRTOS queues, mutexes, or event groups were identified. Communication between physical nodes uses BLE Mesh messages.
 
-BLE Mesh configuration is retained after device restarts through NVS.
+## State Machine
+
+The system uses event-driven state transitions for automatic and manual relay control.
+
+| Event | Resulting State |
+|---|---|
+| Light Sensor detects darkness | Relay ON |
+| Light Sensor detects brightness | Relay OFF |
+| Gateway receives ON command | Relay ON |
+| Gateway receives OFF command | Relay OFF |
+
+The relay starts in the OFF state. Subsequent sensor changes or manual commands update its state.
+
+BLE Mesh provisioning and configuration are retained through NVS after restarting.
+
+State transitions are implemented through callbacks and Boolean states rather than a dedicated state machine module.
 
 ## Repository Structure
 
@@ -314,52 +311,29 @@ pio run -d ch9/gateway
 
 Wi-Fi credentials are supplied through environment variables and must not be committed to GitHub.
 
-## Firmware Upload
+## Running the Wokwi Simulation
 
-Identify the available USB ports:
+Wokwi simulation was not implemented for this project.
 
-```powershell
-pio device list
-```
+Functional verification was performed using three physical ESP32-S3 boards, an LM393 LDR module, a relay module, and the nRF Mesh mobile application.
 
-Upload each node:
+Physical testing was used to verify BLE Mesh communication, Wi-Fi connectivity, and automatic and manual relay control.
 
-```powershell
-pio run -d ch9/light_sensor -t upload --upload-port COM5
-pio run -d ch9/switch -t upload --upload-port COM7
-pio run -d ch9/gateway -t upload --upload-port COM4
-```
+## Unit Testing
 
-Set the Gateway Wi-Fi environment variables before uploading.
+Automated unit tests were not implemented for this project.
 
-## Serial Monitoring
+System behavior was evaluated through physical functional testing, including light detection, relay state transitions, BLE Mesh communication, manual web control, and configuration persistence.
 
-```powershell
-pio device monitor --port COM5 --baud 115200
-pio device monitor --port COM4 --baud 115200
-```
+Automated unit testing is recommended for future development.
 
-The Light Sensor and Gateway provide diagnostic logs for BLE Mesh communication and relay control.
+## Static Code Analysis
 
-COM port assignments may vary between computers. Switch serial output remained unresolved, but physical relay operation was verified.
+Source code was reviewed for GPIO configuration, FreeRTOS task usage, BLE Mesh callbacks, and ESP-IDF compatibility.
 
-## BLE Mesh Provisioning
+All three node firmware projects were successfully compiled using PlatformIO and ESP-IDF 5.3.1.
 
-1. Open the nRF Mesh mobile application.
-2. Provision the Gateway, Switch, and Light Sensor nodes.
-3. Add and bind the Application Key to their Generic OnOff models.
-4. Set the Light Sensor publication address to 0x0008 with TTL 3.
-5. Verify each node using the attention LED identification feature.
-
-## Web Interface
-
-Connect to the same Wi-Fi network as the Gateway and open its assigned IP address in a web browser.
-
-During testing, the Gateway used http://172.20.10.3/.
-
-Select ON or OFF and press Submit to control the relay. Successful acknowledgments are displayed in the Gateway Serial Monitor.
-
-The Gateway IP address may change depending on the network.
+Dedicated static analysis tools were not executed. Compiler diagnostics and source code inspection were used to identify implementation issues.
 
 ## Functional Verification
 
@@ -416,7 +390,7 @@ Additional test records:
 - Add web interface authentication and relay status feedback.
 - Utilize the full ESP32-S3 flash capacity.
 
-## References
+## References and Acknowledgments
 
 - [Internet of Things with ESP32 - Chapter 9](https://github.com/PacktPublishing/Internet-of-Things-with-ESP32)
 - [ESP-IDF Documentation](https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/)
@@ -424,11 +398,112 @@ Additional test records:
 - [ESP BLE Mesh Documentation](https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/api-reference/bluetooth/esp-ble-mesh.html)
 - [Nordic Semiconductor nRF Mesh](https://github.com/NordicSemiconductor/Android-nRF-Mesh-Library)
 
-## Acknowledgments
+### Acknowledgments
 
 This project was developed as part of the BCA152 laboratory activity, based on Chapter 9, Making Your Home Smart.
 
 The original implementation was adapted for ESP32-S3 hardware and the available electronic components.
+
+## Software Requirements
+
+| Software | Configuration |
+|---|---|
+| Visual Studio Code | Development environment |
+| PlatformIO | Build and upload |
+| ESP-IDF | v5.3.1 |
+| Espressif32 Platform | v6.9.0 |
+| Board Profile | esp32-s3-devkitc-1 |
+| nRF Mesh | BLE Mesh provisioning |
+| Git and GitHub | Version control |
+
+## Node Design
+
+| Node | Responsibilities |
+|---|---|
+| Light Sensor | Digital light detection and BLE Mesh publication |
+| Switch | Message reception and active-low relay control |
+| Gateway | Wi-Fi, HTTP server, and acknowledged ON/OFF commands |
+
+Each node uses modular firmware for hardware control, BLE Mesh communication, and device initialization.
+
+## BLE Mesh Models and Communication
+
+| Node | BLE Mesh Model | Address |
+|---|---|---|
+| Light Sensor | Generic OnOff Server | 0x0009 |
+| Switch | Generic OnOff Server and Client | 0x0008 |
+| Gateway | Generic OnOff Client | 0x0007 |
+
+### Communication Configuration
+
+- Network: Primary Network Key
+- Application Key: App Key 1 (index 0)
+- Publication destination: Switch (0x0008)
+- Message TTL: 3
+- Addressing: Direct unicast
+- Configuration storage: NVS
+
+The Light Sensor publishes status messages, while the Gateway sends acknowledged ON/OFF commands to the Switch.
+
+## System Operation
+
+| Condition or Command | Relay State |
+|---|---|
+| Dark condition detected | ON |
+| Bright condition detected | OFF |
+| Web interface ON command | ON |
+| Web interface OFF command | OFF |
+
+The Light Sensor publishes messages when the light condition changes. The Gateway provides manual control and receives Switch acknowledgments.
+
+BLE Mesh configuration is retained after device restarts through NVS.
+
+## Firmware Upload
+
+Identify the available USB ports:
+
+```powershell
+pio device list
+```
+
+Upload each node:
+
+```powershell
+pio run -d ch9/light_sensor -t upload --upload-port COM5
+pio run -d ch9/switch -t upload --upload-port COM7
+pio run -d ch9/gateway -t upload --upload-port COM4
+```
+
+Set the Gateway Wi-Fi environment variables before uploading.
+
+## Serial Monitoring
+
+```powershell
+pio device monitor --port COM5 --baud 115200
+pio device monitor --port COM4 --baud 115200
+```
+
+The Light Sensor and Gateway provide diagnostic logs for BLE Mesh communication and relay control.
+
+COM port assignments may vary between computers. Switch serial output remained unresolved, but physical relay operation was verified.
+
+## BLE Mesh Provisioning
+
+1. Open the nRF Mesh mobile application.
+2. Provision the Gateway, Switch, and Light Sensor nodes.
+3. Add and bind the Application Key to their Generic OnOff models.
+4. Set the Light Sensor publication address to 0x0008 with TTL 3.
+5. Verify each node using the attention LED identification feature.
+
+## Web Interface
+
+Connect to the same Wi-Fi network as the Gateway and open its assigned IP address in a web browser.
+
+During testing, the Gateway used http://172.20.10.3/.
+
+Select ON or OFF and press Submit to control the relay. Successful acknowledgments are displayed in the Gateway Serial Monitor.
+
+The Gateway IP address may change depending on the network.
 
 ## Project Demonstration and Evidence
 
@@ -448,79 +523,3 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
-
-## FreeRTOS Architecture
-
-The system uses the FreeRTOS kernel provided by ESP-IDF for task scheduling and concurrent operation.
-
-| Task | Stack Size | Priority | Purpose |
-|---|---|---|---|
-| sensor_task | 4096 bytes | 5 | Monitor light conditions |
-| reboot | configMINIMAL_STACK_SIZE | 1 | Restart after BLE Mesh reset |
-
-The Light Sensor uses a 3-second initial delay and a 1-second sampling interval. BLE Mesh, Wi-Fi, and HTTP operations are handled through ESP-IDF services and callbacks.
-
-
-## Task Design
-
-| Task | Function | Execution |
-|---|---|---|
-| sensor_task | Detect light changes and trigger BLE Mesh publication | Every 1 second |
-| reboot | Restart the device after BLE Mesh reset | Event-triggered, with 5-second delay |
-
-The Switch and Gateway use event-driven callbacks for relay control, BLE Mesh communication, Wi-Fi connectivity, and HTTP requests.
-
-## Inter-Task Communication
-
-The system uses callbacks and event-driven communication between application components.
-
-| Communication | Mechanism |
-|---|---|
-| Light Sensor to BLE Mesh | Sensor state callback |
-| BLE Mesh to Switch | Generic OnOff callback |
-| Web Interface to BLE Mesh | HTTP request callback |
-| Wi-Fi to Gateway | ESP-IDF event handler |
-| BLE Mesh reset to reboot | FreeRTOS task creation |
-
-No explicit application-level FreeRTOS queues, mutexes, or event groups were identified. Communication between physical nodes uses BLE Mesh messages.
-
-## State Machine
-
-The system uses event-driven state transitions for automatic and manual relay control.
-
-| Event | Resulting State |
-|---|---|
-| Light Sensor detects darkness | Relay ON |
-| Light Sensor detects brightness | Relay OFF |
-| Gateway receives ON command | Relay ON |
-| Gateway receives OFF command | Relay OFF |
-
-The relay starts in the OFF state. Subsequent sensor changes or manual commands update its state.
-
-BLE Mesh provisioning and configuration are retained through NVS after restarting.
-
-State transitions are implemented through callbacks and Boolean states rather than a dedicated state machine module.
-
-## Running the Wokwi Simulation
-
-Wokwi simulation was not implemented for this project.
-
-Functional verification was performed using three physical ESP32-S3 boards, an LM393 LDR module, a relay module, and the nRF Mesh mobile application.
-
-Physical testing was used to verify BLE Mesh communication, Wi-Fi connectivity, and automatic and manual relay control.
-
-## Unit Testing
-
-Automated unit tests were not implemented for this project.
-
-System behavior was evaluated through physical functional testing, including light detection, relay state transitions, BLE Mesh communication, manual web control, and configuration persistence.
-
-Automated unit testing is recommended for future development.
-
-## Static Code Analysis
-
-Source code was reviewed for GPIO configuration, FreeRTOS task usage, BLE Mesh callbacks, and ESP-IDF compatibility.
-
-All three node firmware projects were successfully compiled using PlatformIO and ESP-IDF 5.3.1.
-
-Dedicated static analysis tools were not executed. Compiler diagnostics and source code inspection were used to identify implementation issues.
