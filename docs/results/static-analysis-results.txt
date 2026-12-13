@@ -1,0 +1,48 @@
+ch9\light_sensor\src\app_ble.c:142:33: warning: Function 'init_ble' argument 1 names different: declaration '<unnamed>' definition 'cbs'. [funcArgNamesDifferentUnnamed]
+void init_ble(appble_attn_cbs_t cbs)
+                                ^
+ch9\light_sensor\src\app_sensor.c:42:30: warning: Function 'init_hw' argument 1 names different: declaration '<unnamed>' definition 'cb'. [funcArgNamesDifferentUnnamed]
+void init_hw(light_changed_f cb)
+                             ^
+ch9\switch\src\app_sw.c:29:22: warning: Function 'switch_set' argument 1 names different: declaration '<unnamed>' definition 'status'. [funcArgNamesDifferentUnnamed]
+void switch_set(bool status)
+                     ^
+ch9\gateway\src\app_ble.c:71:29: warning: Function 'appble_set_switch' argument 1 names different: declaration '<unnamed>' definition 'onoff'. [funcArgNamesDifferentUnnamed]
+void appble_set_switch(bool onoff)
+                            ^
+ch9\gateway\src\app_ble.c:137:33: warning: Function 'init_ble' argument 1 names different: declaration '<unnamed>' definition 'cbs'. [funcArgNamesDifferentUnnamed]
+void init_ble(appble_attn_cbs_t cbs)
+                                ^
+ch9\gateway\src\app_ip.c:58:47: warning: Function 'appip_connect_wifi' argument 1 names different: declaration '<unnamed>' definition 'p'. [funcArgNamesDifferentUnnamed]
+void appip_connect_wifi(connect_wifi_params_t p)
+                                              ^
+ch9\gateway\src\app_web.c:20:31: warning: Function 'appweb_init' argument 1 names different: declaration '<unnamed>' definition 'f'. [funcArgNamesDifferentUnnamed]
+void appweb_init(set_switch_f f)
+                              ^
+ch9\gateway\src\app_web.c:39:11: warning: Variable 'val' can be declared as pointer to const [constVariablePointer]
+    char *val = strchr(content, '=');
+          ^
+ch9\common\ble\app_blecommon.c:143:44: warning: Function 'appble_set_attn_cbs' argument 1 names different: declaration '<unnamed>' definition 'cbs'. [funcArgNamesDifferentUnnamed]
+void appble_set_attn_cbs(appble_attn_cbs_t cbs)
+                                           ^
+ch9\common\led\app_ledattn.c:16:22: warning: Function 'appled_set' argument 1 names different: declaration '<unnamed>' definition 'state'. [funcArgNamesDifferentUnnamed]
+void appled_set(bool state)
+                     ^
+test\test_smarthome_logic\test_main.c:62:51: warning: Condition 'relay_output_level(light_is_dark(0,0))==0' is always true [knownConditionTrueFalse]
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                                                  ^
+test\test_smarthome_logic\test_main.c:62:29: note: Calling function 'relay_output_level' returns 0
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                            ^
+test\test_smarthome_logic\test_main.c:62:51: note: Condition 'relay_output_level(light_is_dark(0,0))==0' is always true
+    check(relay_output_level(light_is_dark(0, 0)) == 0,
+                                                  ^
+test\test_smarthome_logic\test_main.c:65:51: warning: Condition 'relay_output_level(light_is_dark(1,0))==1' is always true [knownConditionTrueFalse]
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                                                  ^
+test\test_smarthome_logic\test_main.c:65:29: note: Calling function 'relay_output_level' returns 1
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                            ^
+test\test_smarthome_logic\test_main.c:65:51: note: Condition 'relay_output_level(light_is_dark(1,0))==1' is always true
+    check(relay_output_level(light_is_dark(1, 0)) == 1,
+                                                  ^
