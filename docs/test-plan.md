@@ -32,7 +32,7 @@ Verify the functionality, communication, reliability, and control behavior of th
 | FT-10 | Switch restart | Restart Switch | Relay control restored |
 | FT-11 | Command acknowledgment | Send manual ON/OFF commands | Gateway receives Switch status |
 
-## 4. Planned Unit Tests
+## 4. Unit Tests
 
 | Test ID | Test Case | Expected Result |
 |---|---|---|
@@ -71,4 +71,5 @@ Physical relay testing was performed without a mains load.
 
 Switch serial output remained unresolved. Relay operation was verified through physical observation and Gateway acknowledgments.
 
-Automated unit testing and dedicated static analysis are pending.
+Automated unit testing is complete with 12 passing tests. Dedicated static analysis is pending.
+

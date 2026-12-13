@@ -334,11 +334,27 @@ Physical testing was used to verify BLE Mesh communication, Wi-Fi connectivity, 
 
 ## Unit Testing
 
-Automated unit tests were not implemented for this project.
+Native C unit tests verify the shared hardware-independent logic using GCC.
 
-System behavior was evaluated through physical functional testing, including light detection, relay state transitions, BLE Mesh communication, manual web control, and configuration persistence.
+| Test Category | Passed |
+|---|---:|
+| Light sensor interpretation | 4/4 |
+| Light state transitions | 4/4 |
+| Active-low relay control | 2/2 |
+| Combined sensor and relay logic | 2/2 |
+| **Total** | **12/12** |
 
-Automated unit testing is recommended for future development.
+Run the tests from the repository root:
+
+```powershell
+gcc -std=c11 -Wall -Wextra -Werror test/test_smarthome_logic/test_main.c -o "$env:TEMP\smarthome_tests.exe"
+& "$env:TEMP\smarthome_tests.exe"
+```
+
+- [Unit Test Source](test/test_smarthome_logic/test_main.c)
+- [Unit Test Results](docs/results/unit-test-results.txt)
+
+These tests verify shared program logic without requiring physical hardware.
 
 ## Static Code Analysis
 
@@ -538,6 +554,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
