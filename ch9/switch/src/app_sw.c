@@ -1,4 +1,5 @@
 #include "app_sw.h"
+#include "../../common/logic/smarthome_logic.h"
 #include "esp_log.h"
 
 #include <stddef.h>
@@ -22,13 +23,13 @@ void init_hw(void)
     gpio_config(&io_conf);
 
     // Relay module is active LOW: HIGH = relay OFF. Start with the relay OFF.
-    gpio_set_level(RELAY_PIN, 1);
+    gpio_set_level(RELAY_PIN, relay_output_level(false));
 }
 
 void switch_set(bool status)
 {
     // Active LOW relay: ON = pin LOW, OFF = pin HIGH
-    int level = status ? 0 : 1;
+    int level = relay_output_level(status);
 
     gpio_set_level(RELAY_PIN, level);
     m_status = status;
@@ -40,3 +41,4 @@ bool switch_get(void)
 {
     return m_status;
 }
+

@@ -1,4 +1,5 @@
 #include "app_sensor.h"
+#include "../../common/logic/smarthome_logic.h"
 
 #include "driver/gpio.h"
 #include "esp_log.h"
@@ -13,7 +14,7 @@ static bool last_low = false;
 // true = it is dark (light is low)
 bool is_light_low(void)
 {
-    return gpio_get_level(LIGHT_DO_PIN) == LIGHT_DARK_LEVEL;
+    return light_is_dark(gpio_get_level(LIGHT_DO_PIN), LIGHT_DARK_LEVEL);
 }
 
 static void sensor_task(void *arg)
@@ -28,7 +29,7 @@ static void sensor_task(void *arg)
         bool low = is_light_low();
         ESP_LOGI(TAG, "light is %s", low ? "LOW (dark)" : "HIGH (bright)");
 
-        if (low != last_low) {
+        if (light_state_changed(last_low, low)) {
             last_low = low;
             if (light_changed_cb) {
                 light_changed_cb(low);
