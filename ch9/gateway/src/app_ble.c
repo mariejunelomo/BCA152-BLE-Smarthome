@@ -20,6 +20,7 @@
 static uint8_t dev_uuid[16] = {0xdd, 0xdd};
 
 static esp_ble_mesh_client_t onoff_client;
+static uint8_t transaction_id = 0;
 
 static esp_ble_mesh_cfg_srv_t config_server = {
     .relay = ESP_BLE_MESH_RELAY_DISABLED,
@@ -82,7 +83,7 @@ void appble_set_switch(bool onoff)
 
     set.onoff_set.op_en = false;
     set.onoff_set.onoff = onoff;
-    set.onoff_set.tid = 0;
+    set.onoff_set.tid = transaction_id++;
 
     if (esp_ble_mesh_generic_client_set_state(&common, &set) != ESP_OK)
     {

@@ -10,6 +10,7 @@
 #include "nvs_flash.h"
 #include "lwip/err.h"
 #include "lwip/sys.h"
+#include "esp_netif.h"
 
 
 #define MAX_RETRY 10
@@ -38,13 +39,20 @@ static void handle_wifi_connection(void *arg, esp_event_base_t event_base,
             }
         }
     }
-    else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
+else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP)
+{
+    ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+
+    ESP_LOGI("app.ip", "IP Address: " IPSTR,
+             IP2STR(&event->ip_info.ip));
+
+    retry_cnt = 0;
+
+    if (m_params.on_connected)
     {
-        if (m_params.on_connected)
-        {
-            m_params.on_connected();
-        }
+        m_params.on_connected();
     }
+}
 }
 
 void appip_connect_wifi(connect_wifi_params_t p)
