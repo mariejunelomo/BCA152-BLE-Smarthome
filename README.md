@@ -586,3 +586,4 @@ Implementation, functional testing, and documentation are complete, subject to t
 
 
 
+ - [Technical Report](docs/technical-report.pdf)
