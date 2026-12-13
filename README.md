@@ -1,5 +1,8 @@
 ﻿# BCA152 - BLE Mesh Smart Home System
 
+[Overview](#project-overview) · [Architecture](#system-architecture) · [Tasks](#task-design) · [Communication](#inter-task-communication) · [State Machine](#state-machine) · [Build](#building-the-project) · [Tests](#unit-testing) · [Verification](#functional-verification) · [Decisions](#engineering-decisions) · [Limits](#limitations)
+
+
 ## Project Overview
 
 The BLE Mesh Smart Home System is an embedded Internet of Things (IoT) project developed using three ESP32-S3 microcontrollers, ESP-IDF, and PlatformIO.
@@ -523,3 +526,4 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
