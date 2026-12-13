@@ -17,3 +17,6 @@ desktop.ini
 # Temporary migration and configuration backups
 *.backup
 sdkconfig*.old
+
+# Local video demonstration
+evidence/video/

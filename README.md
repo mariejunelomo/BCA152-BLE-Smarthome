@@ -429,3 +429,22 @@ Additional test records:
 This project was developed as part of the BCA152 laboratory activity, based on Chapter 9, Making Your Home Smart.
 
 The original implementation was adapted for ESP32-S3 hardware and the available electronic components.
+
+## Project Demonstration and Evidence
+
+- [Switch Node Configuration](evidence/screenshots/01-switch-node.jpg)
+- [Switch Models](evidence/screenshots/02-switch-models.jpg)
+- [Gateway OnOff Client](evidence/screenshots/03-gateway-onoff-client.jpg)
+- [Switch OnOff Client](evidence/screenshots/04-switch-onoff-client.jpg)
+- [Switch OnOff Server](evidence/screenshots/05-switch-onoff-server.jpg)
+- [Gateway Provisioning](evidence/logs/06-gateway-provisioning.png)
+- [Gateway Restart Verification](evidence/logs/07-gateway-restart-verification.png)
+- [Manual Control Verification](evidence/logs/08-manual-control-verification.png)
+- [Automatic Light Sensor Verification](docs/light-sensor-integration.md)
+- [BLE Mesh Persistence Verification](docs/ble-mesh-persistence.md)
+
+The video demonstration is stored separately.
+
+## Project Status
+
+Implementation, functional testing, and documentation are complete, subject to the documented limitations.

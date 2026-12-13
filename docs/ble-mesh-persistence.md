@@ -126,3 +126,10 @@ This indicates that communication was restored during retesting, although long-t
 The Light Sensor and Gateway successfully retained their BLE Mesh configuration after restarting. The Gateway automatically reconnected to Wi-Fi and successfully communicated with the Switch without repeated provisioning.
 
 Independent Switch restart persistence and physical relay verification remain part of the final functional demonstration.
+## Final Switch Restart Verification
+
+The Switch retained its BLE Mesh configuration after restarting.
+Manual ON/OFF commands and physical relay operation were verified without re-provisioning.
+
+Result: Passed based on physical observation and Gateway acknowledgments.
+Switch serial output remains unresolved.
