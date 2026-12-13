@@ -350,6 +350,8 @@ Dedicated static analysis tools were not executed. Compiler diagnostics and sour
 
 ## Functional Verification
 
+See the [Functional Test Plan](docs/test-plan.md) for test procedures and acceptance criteria.
+
 | Test | Expected Result | Status |
 |---|---|---|
 | BLE Mesh provisioning | All three nodes provisioned | Passed |
@@ -536,6 +538,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
