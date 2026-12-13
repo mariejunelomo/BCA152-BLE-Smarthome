@@ -324,6 +324,18 @@ pio run -d ch9/gateway
 
 Wi-Fi credentials are supplied through environment variables and must not be committed to GitHub.
 
+### Final Build Results
+
+| Node | RAM | Flash | Result |
+|---|---:|---:|---|
+| Light Sensor | 15.0% | 50.4% | PASS |
+| Switch | 14.9% | 50.3% | PASS |
+| Gateway | 20.2% | 75.6% | PASS |
+
+All three firmware projects compiled successfully.
+
+[Detailed Build Verification](docs/build-verification.md)
+
 ## Running the Wokwi Simulation
 
 Wokwi simulation was not implemented for this project.
@@ -564,6 +576,7 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
