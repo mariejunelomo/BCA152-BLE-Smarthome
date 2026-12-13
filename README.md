@@ -163,3 +163,47 @@ Individual node restart tests verified that the devices could resume operation w
 | NVS | Persistent BLE Mesh network configuration |
 
 The Gateway is required for web-based manual control but is not required for direct Light Sensor-to-Switch communication.
+
+## Hardware Requirements
+
+| Component | Quantity |
+|---|---:|
+| ESP32-S3 N16R8 | 3 |
+| LM393 LDR module | 1 |
+| 5V relay module | 1 |
+| Attention LED | 3 |
+| 330-ohm resistor | 3 |
+| Arduino board (relay power supply) | 1 |
+| Breadboards, jumper wires, and USB cables | As needed |
+
+## Pin Configuration
+
+### Light Sensor Node
+
+| Component | ESP32-S3 Pin |
+|---|---|
+| LDR DO | GPIO8 |
+| LDR VCC | 3.3V |
+| LDR GND | GND |
+| Attention LED | GPIO5 |
+
+### Switch Node
+
+| Component | ESP32-S3 Pin |
+|---|---|
+| Relay IN1 | GPIO4 |
+| Relay logic VCC | 3.3V |
+| Relay GND | GND |
+| Attention LED | GPIO5 |
+
+The active-low relay uses an external Arduino 5V supply connected to JD-VCC, with the jumper removed and common ground connected.
+
+### Gateway Node
+
+| Component | ESP32-S3 Pin |
+|---|---|
+| Attention LED | GPIO5 |
+
+The Gateway communicates through Wi-Fi and BLE Mesh without additional sensors.
+
+**Note:** The LM393 replaces the original TSL2561 sensor. Relay testing was performed without a mains load.
