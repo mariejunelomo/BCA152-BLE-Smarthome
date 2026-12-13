@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 // LDR module (LM393) digital output goes to this GPIO
-#define LIGHT_DO_PIN 34
+#define LIGHT_DO_PIN 8
 
 // What level DO gives when it is DARK.
 // Most LM393 modules give 1 (HIGH) in the dark. If your result is
