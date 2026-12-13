@@ -360,3 +360,26 @@ During testing, the Gateway used http://172.20.10.3/.
 Select ON or OFF and press Submit to control the relay. Successful acknowledgments are displayed in the Gateway Serial Monitor.
 
 The Gateway IP address may change depending on the network.
+
+## Functional Verification
+
+| Test | Expected Result | Status |
+|---|---|---|
+| BLE Mesh provisioning | All three nodes provisioned | Passed |
+| Attention LED | Individual node identification | Passed |
+| Web interface ON | Relay activates | Passed |
+| Web interface OFF | Relay deactivates | Passed |
+| LDR dark detection | Relay activates automatically | Passed |
+| LDR bright detection | Relay deactivates automatically | Passed |
+| Gateway restart | Wi-Fi and manual control restored | Passed |
+| Light Sensor restart | Publication configuration retained | Passed |
+| Switch restart | Relay control restored | Passed |
+
+All four primary relay control scenarios were successfully demonstrated.
+
+The hardware setup, serial logs, screenshots, and video demonstration were collected as verification evidence.
+
+Additional test records:
+
+- [Light Sensor Integration](docs/light-sensor-integration.md)
+- [BLE Mesh Persistence](docs/ble-mesh-persistence.md)
