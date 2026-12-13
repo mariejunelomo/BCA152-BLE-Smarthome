@@ -229,3 +229,22 @@ The Gateway communicates through Wi-Fi and BLE Mesh without additional sensors.
 | Gateway | Wi-Fi, HTTP server, and acknowledged ON/OFF commands |
 
 Each node uses modular firmware for hardware control, BLE Mesh communication, and device initialization.
+
+## BLE Mesh Models and Communication
+
+| Node | BLE Mesh Model | Address |
+|---|---|---|
+| Light Sensor | Generic OnOff Server | 0x0009 |
+| Switch | Generic OnOff Server and Client | 0x0008 |
+| Gateway | Generic OnOff Client | 0x0007 |
+
+### Communication Configuration
+
+- Network: Primary Network Key
+- Application Key: App Key 1 (index 0)
+- Publication destination: Switch (0x0008)
+- Message TTL: 3
+- Addressing: Direct unicast
+- Configuration storage: NVS
+
+The Light Sensor publishes status messages, while the Gateway sends acknowledged ON/OFF commands to the Switch.
