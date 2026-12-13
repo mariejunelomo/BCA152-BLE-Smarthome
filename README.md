@@ -560,22 +560,19 @@ The Gateway IP address may change depending on the network.
 
 ## Project Demonstration and Evidence
 
-- [Switch Node Configuration](evidence/screenshots/01-switch-node.jpg)
-- [Switch Models](evidence/screenshots/02-switch-models.jpg)
-- [Gateway OnOff Client](evidence/screenshots/03-gateway-onoff-client.jpg)
-- [Switch OnOff Client](evidence/screenshots/04-switch-onoff-client.jpg)
-- [Switch OnOff Server](evidence/screenshots/05-switch-onoff-server.jpg)
-- [Gateway Provisioning](evidence/logs/06-gateway-provisioning.png)
-- [Gateway Restart Verification](evidence/logs/07-gateway-restart-verification.png)
-- [Manual Control Verification](evidence/logs/08-manual-control-verification.png)
-- [Automatic Light Sensor Verification](docs/light-sensor-integration.md)
-- [BLE Mesh Persistence Verification](docs/ble-mesh-persistence.md)
+![Complete Hardware Setup](evidence/hardware/01-complete-system.jpg)
 
-The video demonstration is stored separately.
+The system will be demonstrated live during the laboratory presentation.
+
+- [Hardware Verification](docs/hardware-verification.md)
+- [BLE Mesh Network](evidence/screenshots/09-ble-mesh-network.jpg)
+- [Functional Test Plan](docs/test-plan.md)
+- [Firmware Build Results](docs/build-verification.md)
 
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
 
 
 
