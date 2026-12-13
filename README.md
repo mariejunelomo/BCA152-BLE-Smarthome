@@ -448,3 +448,15 @@ The video demonstration is stored separately.
 ## Project Status
 
 Implementation, functional testing, and documentation are complete, subject to the documented limitations.
+
+## FreeRTOS Architecture
+
+The system uses the FreeRTOS kernel provided by ESP-IDF for task scheduling and concurrent operation.
+
+| Task | Stack Size | Priority | Purpose |
+|---|---|---|---|
+| sensor_task | 4096 bytes | 5 | Monitor light conditions |
+| reboot | configMINIMAL_STACK_SIZE | 1 | Restart after BLE Mesh reset |
+
+The Light Sensor uses a 3-second initial delay and a 1-second sampling interval. BLE Mesh, Wi-Fi, and HTTP operations are handled through ESP-IDF services and callbacks.
+
