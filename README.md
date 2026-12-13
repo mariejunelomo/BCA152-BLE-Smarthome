@@ -500,3 +500,11 @@ The relay starts in the OFF state. Subsequent sensor changes or manual commands 
 BLE Mesh provisioning and configuration are retained through NVS after restarting.
 
 State transitions are implemented through callbacks and Boolean states rather than a dedicated state machine module.
+
+## Running the Wokwi Simulation
+
+Wokwi simulation was not implemented for this project.
+
+Functional verification was performed using three physical ESP32-S3 boards, an LM393 LDR module, a relay module, and the nRF Mesh mobile application.
+
+Physical testing was used to verify BLE Mesh communication, Wi-Fi connectivity, and automatic and manual relay control.
