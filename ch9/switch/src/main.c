@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <string.h>
 
@@ -9,13 +8,23 @@
 
 #define TAG "switch"
 
+/* GPIO 5 LED: shows the relay state, and is forced ON during BLE Mesh attention */
+
 static void attn_on(void)
 {
     appled_set(true);
 }
+
 static void attn_off(void)
 {
-    appled_set(false);
+    /* When attention ends, return the LED to the current relay state */
+    appled_set(switch_get());
+}
+
+static void switch_set_with_led(bool status)
+{
+    switch_set(status);
+    appled_set(status);
 }
 
 void app_main(void)
@@ -24,10 +33,11 @@ void app_main(void)
     appled_init();
 
     app_ble_cb_t cbs = {
-        .sw_set = switch_set,
+        .sw_set = switch_set_with_led,
         .sw_get = switch_get,
         .attn_on = attn_on,
         .attn_off = attn_off,
     };
+
     init_ble(cbs);
 }
