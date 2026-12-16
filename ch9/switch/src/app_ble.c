@@ -1,6 +1,6 @@
-
 #include "app_ble.h"
 
+#include "esp_err.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
 
@@ -79,7 +79,11 @@ static esp_ble_mesh_prov_t provision = {
 
 static void set_switch_state(bool onoff)
 {
+    ESP_LOGI(TAG, "Received switch command: %s",
+             onoff ? "ON" : "OFF");
+
     esp_ble_mesh_gen_onoff_srv_t *srv = &onoff_server_0;
+
     cbs.sw_set(onoff);
     srv->state.onoff = onoff;
 }
@@ -138,6 +142,8 @@ static void generic_client_cb(esp_ble_mesh_generic_client_cb_event_t event,
 
 void init_ble(app_ble_cb_t callbacks)
 {
+    esp_err_t err;
+
     cbs = callbacks;
     appble_attn_cbs_t attn_cbs = {cbs.attn_on, cbs.attn_off};
     appble_set_attn_cbs(attn_cbs);
@@ -148,9 +154,10 @@ void init_ble(app_ble_cb_t callbacks)
         ESP_ERROR_CHECK(nvs_flash_init());
     }
 
-    if (appble_bt_init() != ESP_OK)
+    err = appble_bt_init();
+    if (err != ESP_OK)
     {
-        ESP_LOGE(TAG, "bluetooth_init failed");
+        ESP_LOGE(TAG, "bluetooth_init failed: %s", esp_err_to_name(err));
         return;
     }
     appble_get_dev_uuid(dev_uuid);
@@ -162,14 +169,32 @@ void init_ble(app_ble_cb_t callbacks)
     esp_ble_mesh_register_generic_server_callback(generic_server_cb);
     esp_ble_mesh_register_generic_client_callback(generic_client_cb);
 
-    if (esp_ble_mesh_init(&provision, &composition) != ESP_OK)
+    err = esp_ble_mesh_init(&provision, &composition);
+    if (err != ESP_OK)
     {
-        ESP_LOGE(TAG, "Failed to initialize mesh stack");
+        ESP_LOGE(TAG, "Failed to initialize mesh stack: %s", esp_err_to_name(err));
         return;
     }
-    if (esp_ble_mesh_node_prov_enable(ESP_BLE_MESH_PROV_ADV | ESP_BLE_MESH_PROV_GATT) != ESP_OK)
+
+    if (esp_ble_mesh_node_is_provisioned())
     {
-        ESP_LOGE(TAG, "Failed to enable mesh node");
-        return;
+        ESP_LOGI(TAG, "Switch is already provisioned");
     }
+    else
+    {
+        ESP_LOGI(TAG, "Switch is NOT provisioned");
+
+        err = esp_ble_mesh_node_prov_enable(
+            ESP_BLE_MESH_PROV_ADV |
+            ESP_BLE_MESH_PROV_GATT);
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Failed to enable mesh node: %s", esp_err_to_name(err));
+            return;
+        }
+
+        ESP_LOGI(TAG, "Waiting for BLE Mesh provisioning");
+    }
+
+    ESP_LOGI(TAG, "BLE Mesh initialized");
 }

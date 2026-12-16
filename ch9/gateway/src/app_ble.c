@@ -77,7 +77,7 @@ void appble_set_switch(bool onoff)
     common.model = onoff_client.model;
     common.ctx.net_idx = ESP_BLE_MESH_KEY_PRIMARY;
     common.ctx.app_idx = 0;
-    common.ctx.addr = 0x0008;
+    common.ctx.addr = 0x000B;
     common.ctx.send_ttl = 3;
     common.ctx.send_rel = false;
     common.msg_timeout = 5000;
@@ -87,7 +87,7 @@ void appble_set_switch(bool onoff)
     set.onoff_set.onoff = onoff;
     set.onoff_set.tid = transaction_id++;
 
-    ESP_LOGI(TAG, "Sending %s to Switch 0x0008",
+    ESP_LOGI(TAG, "Sending %s to Switch 0x000B",
              onoff ? "ON" : "OFF");
 
     esp_err_t err =
