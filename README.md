@@ -578,7 +578,7 @@ The Gateway IP address may change depending on the network.
 
 ### Demo Video
 
-▶ **[Watch the Lab 2 demonstration video (2 min 15 s)](evidence/video/BCA152-Lab2-BLE-Mesh-Demo.mp4)**
+▶ **[Watch the Lab 2 demonstration video (2 min 15 s)](https://github.com/user-attachments/assets/43be9eef-6698-473f-93a7-7b0889c4a042)**
 
 The video covers provisioning, website control, light-sensor automation, the attention LED, persistence after reset, and `pio test` on the switch.
 
