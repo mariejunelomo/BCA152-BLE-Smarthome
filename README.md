@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/hardware-verified-brightgreen">
 </p>
 
-[Overview](#project-overview) · [Architecture](#system-architecture) · [Tasks](#task-design) · [Communication](#inter-task-communication) · [State Machine](#state-machine) · [Build](#building-the-project) · [Tests](#unit-testing) · [Verification](#functional-verification) · [Decisions](#engineering-decisions) · [Limits](#limitations)
+[Overview](#project-overview) · [Architecture](#system-architecture) · [Tasks](#task-design) · [Communication](#inter-task-communication) · [State Machine](#state-machine) · [Build](#building-the-project) · [Tests](#unit-testing) · [Verification](#functional-verification) · [Decisions](#engineering-decisions) · [Limits](#limitations) · [Demo Video](#demo-video)
 
 
 ## Project Overview
@@ -576,6 +576,12 @@ The Gateway IP address may change depending on the network.
 
 ![Complete Hardware Setup](evidence/hardware/01-complete-system.jpg)
 
+### Demo Video
+
+▶ **[Watch the Lab 2 demonstration video (2 min 15 s)](evidence/video/BCA152-Lab2-BLE-Mesh-Demo.mp4)**
+
+The video covers provisioning, website control, light-sensor automation, the attention LED, persistence after reset, and `pio test` on the switch.
+
 The system will be demonstrated live during the laboratory presentation.
 
 - [Hardware Verification](docs/hardware-verification.md)
@@ -599,3 +605,4 @@ Implementation, functional testing, and documentation are complete, subject to t
 
 
  - [Technical Report](docs/technical-report.pdf)
+
